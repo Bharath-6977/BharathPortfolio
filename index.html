@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dontoju Bharath Kumar - Power Systems Engineer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    
+    :root {
+      --background: 220 25% 8%;
+      --foreground: 210 40% 98%;
+      --card: 220 25% 10%;
+      --primary: 217 91% 60%;
+      --secondary: 220 25% 15%;
+      --muted: 220 25% 15%;
+      --muted-foreground: 215 20% 65%;
+      --border: 220 25% 20%;
+      --radius: 0.5rem;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: hsl(var(--background));
+      color: hsl(var(--foreground));
+      line-height: 1.6;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: hsl(var(--background));
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: hsl(var(--border));
+      border-radius: 4px;
+    }
+    
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.5); }
+    }
+    
+    @keyframes skillFill {
+      from { width: 0; }
+    }
+    
+    .animate-fade-in-up {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+    
+    .animate-slide-in-left {
+      animation: slideInLeft 0.6s ease-out forwards;
+    }
+    
+    .animate-slide-in-right {
+      animation: slideInRight 0.6s ease-out forwards;
+    }
+    
+    .animate-pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    
+    .skill-bar-fill {
+      animation: skillFill 1s ease-out forwards;
+    }
+    
+    /* Utility classes */
+    .gradient-hero {
+      background: linear-gradient(135deg, hsl(220 25% 8%) 0%, hsl(220 40% 12%) 50%, hsl(217 60% 15%) 100%);
+    }
+    
+    .gradient-card {
+      background: linear-gradient(145deg, hsl(220 25% 12%) 0%, hsl(220 25% 8%) 100%);
+    }
+    
+    .glass {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    
+    .grid-pattern {
+      background-image: 
+        linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    
+    .text-gradient {
+      background: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(190 90% 50%) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .border-glow {
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+    }
+    
+    .hover-lift {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .hover-lift:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+    
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, hsl(var(--border)), transparent);
+    }
+    
+    .timeline-line {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, hsl(var(--primary)), transparent);
+    }
+    
+    .timeline-dot {
+      position: absolute;
+      left: -5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: hsl(var(--primary));
+      box-shadow: 0 0 20px hsl(var(--primary));
+    }
+    
+    .hidden-initial {
+      opacity: 0;
+    }
+    
+    .visible {
+      opacity: 1;
+    }
+    
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+    }
+    
+    .mobile-menu.active {
+      display: block;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .desktop-nav {
+        display: none;
+      }
+      .mobile-toggle {
+        display: block;
+      }
+    }
+    
+    @media (min-width: 769px) {
+      .mobile-toggle {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-2">
+          <i data-lucide="zap" class="w-6 h-6 text-blue-500"></i>
+          <span class="font-bold text-lg">DBK</span>
+        </div>
+        
+        <div class="desktop-nav flex items-center gap-1">
+          <button onclick="scrollToSection('about')" class="nav-btn px-4 py-2 text-sm font-medium transition-colors rounded-lg text-gray-400 hover:text-white hover:bg-white/5">About</button>
+          <button onclick="scrollToSection('skills')" class="nav-btn px-4 py-2 text-sm font-medium transition-colors rounded-lg text-gray-400 hover:text-white hover:bg-white/5">Skills</button>
+          <button onclick="scrollToSection('experience')" class="nav-btn px-4 py-2 text-sm font-medium transition-colors rounded-lg text-gray-400 hover:text-white hover:bg-white/5">Experience</button>
+          <button onclick="scrollToSection('education')" class="nav-btn px-4 py-2 text-sm font-medium transition-colors rounded-lg text-gray-400 hover:text-white hover:bg-white/5">Education</button>
+          <button onclick="scrollToSection('contact')" class="nav-btn px-4 py-2 text-sm font-medium transition-colors rounded-lg text-gray-400 hover:text-white hover:bg-white/5">Contact</button>
+        </div>
+
+        <button class="mobile-toggle p-2 rounded-lg hover:bg-white/5" onclick="toggleMenu()">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu glass border-t border-white/10">
+      <div class="px-4 py-3 space-y-1">
+        <button onclick="scrollToSection('about')" class="block w-full text-left px-4 py-3 text-sm font-medium rounded-lg hover:bg-white/5 transition-colors">About</button>
+        <button onclick="scrollToSection('skills')" class="block w-full text-left px-4 py-3 text-sm font-medium rounded-lg hover:bg-white/5 transition-colors">Skills</button>
+        <button onclick="scrollToSection('experience')" class="block w-full text-left px-4 py-3 text-sm font-medium rounded-lg hover:bg-white/5 transition-colors">Experience</button>
+        <button onclick="scrollToSection('education')" class="block w-full text-left px-4 py-3 text-sm font-medium rounded-lg hover:bg-white/5 transition-colors">Education</button>
+        <button onclick="scrollToSection('contact')" class="block w-full text-left px-4 py-3 text-sm font-medium rounded-lg hover:bg-white/5 transition-colors">Contact</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="min-h-screen gradient-hero grid-pattern flex items-center justify-center relative overflow-hidden pt-16">
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 mb-6 animate-fade-in-up">
+          <i data-lucide="zap" class="w-4 h-4 text-blue-500"></i>
+          <span class="text-sm font-medium text-blue-500">Power Systems Engineer</span>
+        </div>
+        
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 animate-fade-in-up" style="animation-delay: 0.1s;">
+          <span class="text-gradient">Dontoju Bharath Kumar</span>
+        </h1>
+        
+        <p class="text-lg sm:text-xl text-gray-400 max-w-3xl mx-auto mb-8 animate-fade-in-up" style="animation-delay: 0.2s;">
+          4+ years of experience in transmission planning, renewable integration, and protection & control engineering
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4 mb-10 animate-fade-in-up" style="animation-delay: 0.3s;">
+          <div class="flex items-center gap-2 text-gray-400">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            <span class="text-sm">Aubrey, Texas</span>
+          </div>
+          <div class="flex items-center gap-2 text-gray-400">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span class="text-sm">dontojub@gmail.com</span>
+          </div>
+          <div class="flex items-center gap-2 text-gray-400">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            <span class="text-sm">+1 (945) 344-7156</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 animate-fade-in-up" style="animation-delay: 0.4s;">
+          <button onclick="scrollToSection('contact')" class="px-6 py-3 bg-blue-500 text-white rounded-lg font-medium flex items-center gap-2 animate-pulse-glow hover:bg-blue-600 transition-colors">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            Get in Touch
+          </button>
+          <button onclick="scrollToSection('experience')" class="px-6 py-3 border border-white/20 text-white rounded-lg font-medium flex items-center gap-2 hover:bg-white/5 transition-colors">
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+            View Experience
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <div class="w-6 h-10 rounded-full border-2 border-gray-500/30 flex justify-center pt-2">
+        <div class="w-1.5 h-3 bg-gray-500/50 rounded-full"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 md:py-32 hidden-initial">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-sm mb-4">
+            <i data-lucide="briefcase" class="w-3 h-3"></i>
+            Professional Summary
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold mb-6">
+            Powering the Future of <span class="text-gradient">Energy Systems</span>
+          </h2>
+          <div class="space-y-4 text-gray-400 leading-relaxed">
+            <p>
+              Power Systems Engineer with 4 years of experience in transmission planning, renewable integration (solar/BESS), and protection & control engineering. Experienced in steady-state, dynamic, and short-circuit studies using PSS®E and ETAP, and EMT/inverter-model validation using PSCAD to support grid reliability and ISO-NE/NERC requirements.
+            </p>
+            <p>
+              Skilled in relay configuration validation (ABB PCM600), reviewing substation one-lines and P&C schematics in AutoCAD, and automating study workflows using Python, SQL and VBA to improve reporting efficiency.
+            </p>
+          </div>
+          
+          <div class="flex flex-wrap gap-3 mt-8">
+            <span class="px-3 py-1 rounded-full border border-blue-500/30 text-sm">Transmission Planning</span>
+            <span class="px-3 py-1 rounded-full border border-blue-500/30 text-sm">Renewable Integration</span>
+            <span class="px-3 py-1 rounded-full border border-blue-500/30 text-sm">Grid Stability</span>
+            <span class="px-3 py-1 rounded-full border border-blue-500/30 text-sm">NERC Compliance</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="gradient-card border-glow hover-lift rounded-xl p-6 text-center">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="briefcase" class="w-6 h-6 text-blue-500"></i>
+            </div>
+            <div class="text-3xl font-bold text-gradient mb-1">4+</div>
+            <div class="text-sm text-gray-400">Years Experience</div>
+          </div>
+          
+          <div class="gradient-card border-glow hover-lift rounded-xl p-6 text-center">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="zap" class="w-6 h-6 text-blue-500"></i>
+            </div>
+            <div class="text-3xl font-bold text-gradient mb-1">50+</div>
+            <div class="text-sm text-gray-400">Projects Completed</div>
+          </div>
+          
+          <div class="gradient-card border-glow hover-lift rounded-xl p-6 text-center">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="settings" class="w-6 h-6 text-blue-500"></i>
+            </div>
+            <div class="text-3xl font-bold text-gradient mb-1">5+</div>
+            <div class="text-sm text-gray-400">Power Tools</div>
+          </div>
+          
+          <div class="gradient-card border-glow hover-lift rounded-xl p-6 text-center">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="shield" class="w-6 h-6 text-blue-500"></i>
+            </div>
+            <div class="text-3xl font-bold text-gradient mb-1">100%</div>
+            <div class="text-sm text-gray-400">Compliance Rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-7xl mx-auto"></div>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-20 md:py-32 hidden-initial">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-sm mb-4">
+          <i data-lucide="cpu" class="w-3 h-3"></i>
+          Expertise
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+          Core <span class="text-gradient">Competencies</span>
+        </h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">
+          Comprehensive skill set spanning power system analysis, protection engineering, and automation technologies
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="gradient-card border-glow hover-lift rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center">
+              <i data-lucide="cpu" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-semibold">Power System Tools</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">PSS/E</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">PSCAD</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">ETAP</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">ABB PCM600</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">AutoCAD</span>
+          </div>
+        </div>
+
+        <div class="gradient-card border-glow hover-lift rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center">
+              <i data-lucide="activity" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-semibold">Analysis & Modeling</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">Load Flow</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">Short-Circuit Studies</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">Stability Studies</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">Contingency Analysis</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">Renewable Integration</span>
+          </div>
+        </div>
+
+        <div class="gradient-card border-glow hover-lift rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center">
+              <i data-lucide="code" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-semibold">Programming & Automation</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">Python</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">SQL</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">VBA</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">Data Automation</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">Workflow Optimization</span>
+          </div>
+        </div>
+
+        <div class="gradient-card border-glow hover-lift rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center">
+              <i data-lucide="layers" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-semibold">Substation & Design</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">Single-Line Diagrams</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">P&C Schematics</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">Logic Verification</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">SCADA/RTU Integration</span>
+          </div>
+        </div>
+
+        <div class="gradient-card border-glow hover-lift rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center">
+              <i data-lucide="shield" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-semibold">Compliance & Standards</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">NERC Reliability</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">IEC Protection Standards</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">ISO-NE Procedures</span>
+            <span class="px-2 py-1 rounded-md bg-white/5 text-sm">Utility Regulations</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16">
+        <h3 class="text-xl font-semibold text-center mb-8">Software & Tools Proficiency</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+          <div class="text-center p-4 rounded-xl bg-white/5">
+            <i data-lucide="database" class="w-8 h-8 text-blue-500 mx-auto mb-3"></i>
+            <div class="font-medium text-sm mb-2">PSS/E</div>
+            <div class="w-full h-2 bg-gray-700 rounded-full overflow-hidden">
+              <div class="h-full bg-blue-500 rounded-full skill-bar-fill" style="width: 95%;"></div>
+            </div>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-white/5">
+            <i data-lucide="database" class="w-8 h-8 text-blue-500 mx-auto mb-3"></i>
+            <div class="font-medium text-sm mb-2">PSCAD</div>
+            <div class="w-full h-2 bg-gray-700 rounded-full overflow-hidden">
+              <div class="h-full bg-blue-500 rounded-full skill-bar-fill" style="width: 90%;"></div>
+            </div>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-white/5">
+            <i data-lucide="database" class="w-8 h-8 text-blue-500 mx-auto mb-3"></i>
+            <div class="font-medium text-sm mb-2">ETAP</div>
+            <div class="w-full h-2 bg-gray-700 rounded-full overflow-hidden">
+              <div class="h-full bg-blue-500 rounded-full skill-bar-fill" style="width: 92%;"></div>
+            </div>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-white/5">
+            <i data-lucide="database" class="w-8 h-8 text-blue-500 mx-auto mb-3"></i>
+            <div class="font-medium text-sm mb-2">ABB PCM600</div>
+            <div class="w-full h-2 bg-gray-700 rounded-full overflow-hidden">
+              <div class="h-full bg-blue-500 rounded-full skill-bar-fill" style="width: 88%;"></div>
+            </div>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-white/5">
+            <i data-lucide="database" class="w-8 h-8 text-blue-500 mx-auto mb-3"></i>
+            <div class="font-medium text-sm mb-2">AutoCAD</div>
+            <div class="w-full h-2 bg-gray-700 rounded-full overflow-hidden">
+              <div class="h-full bg-blue-500 rounded-full skill-bar-fill" style="width: 85%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-7xl mx-auto"></div>
+
+  <!-- Experience Section -->
+  <section id="experience" class="py-20 md:py-32 hidden-initial">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-sm mb-4">
+          <i data-lucide="briefcase" class="w-3 h-3"></i>
+          Career Journey
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+          Professional <span class="text-gradient">Experience</span>
+        </h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">
+          Progressive career growth in power systems engineering with leading energy companies
+        </p>
+      </div>
+
+      <div class="relative max-w-4xl mx-auto">
+        <div class="timeline-line"></div>
+        
+        <div class="relative pl-8 pb-12">
+          <div class="timeline-dot"></div>
+          <div class="gradient-card border-glow hover-lift rounded-xl p-6">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+              <div>
+                <h3 class="text-xl font-semibold mb-1">Power System Engineer</h3>
+                <div class="flex items-center gap-2 text-blue-500">
+                  <i data-lucide="building-2" class="w-4 h-4"></i>
+                  <span class="font-medium">Eversource Energy</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="inline-block px-3 py-1 rounded-full border border-white/20 text-sm mb-2">Feb 2025 – Sep 2025</span>
+                <div class="text-sm text-gray-400 flex items-center gap-1">
+                  <i data-lucide="map-pin" class="w-3 h-3"></i>
+                  Boston, MA
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-400 mb-4">Executed transmission planning and System Impact Study (SIS) support to enable reliable integration of utility-scale renewable and BESS projects.</p>
+            <div class="space-y-2">
+              <h4 class="text-sm font-semibold text-white/80">Key Achievements:</h4>
+              <ul class="space-y-2">
+                <li class="flex items-start gap-2 text-sm text-gray-400">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                  <span>Performed steady-state, short-circuit, and dynamic stability analysis using PSS/E and PSCAD</span>
+                </li>
+                <li class="flex items-start gap-2 text-sm text-gray-400">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                  <span>Reviewed and validated relay settings for NERC PRC-023 and PRC-027 compliance</span>
+                </li>
+                <li class="flex items-start gap-2 text-sm text-gray-400">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                  <span>Performed System Impact Studies for solar, wind, and BESS projects</span>
+                </li>
+                <li class="flex items-start gap-2 text-sm text-gray-400">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                  <span>Reviewed substation one-lines and P&C schematics in AutoCAD</span>
+                </li>
+                <li class="flex items-start gap-2 text-sm text-gray-400">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                  <span>Coordinated with ISO-NE and TRC engineering teams</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative pl-8">
+          <div class="timeline-dot"></div>
+          <div class="gradient-card border-glow hover-lift rounded-xl p-6">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+              <div>
+                <h3 class="text-xl font-semibold mb-1">Associate Power Systems Engineer</h3>
+                <div class="flex items-center gap-2 text-blue-500">
+                  <i data-lucide="building-2" class="w-4 h-4"></i>
+                  <span class="font-medium">ABB India Ltd</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="inline-block px-3 py-1 rounded-full border border-white/20 text-sm mb-2">Feb 2020 – Jun 2023</span>
+                <div class="text-sm text-gray-400 flex items-center gap-1">
+                  <i data-lucide="map-pin" class="w-3 h-3"></i>
+                  Hyderabad, India
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-400 mb-4">Supported high-voltage transmission and industrial projects, performing system studies and protection reviews to strengthen grid reliability.</p>
+            <div class="space-y-2">
+              <h4 class="text-sm font-semibold text-white/80">Key Achievements:</h4>
+              <ul class="space-y-2">
+                <li class="flex items-start gap-2 text-sm text-gray-400">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                  <span>Performed load flow and short-circuit studies in ETAP</span>
+                </li>
+                <li class="flex items-start gap-2 text-sm text-gray-400">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                  <span>Validated relay configuration using ABB PCM600 software</span>
+                </li>
+                <li class="flex items-start gap-2 text-sm text-gray-400">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                  <span>Performed voltage stability studies for solar and BESS projects</span>
+                </li>
+                <li class="flex items-start gap-2 text-sm text-gray-400">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                  <span>Developed relay coordination studies and protection setting reports</span>
+                </li>
+                <li class="flex items-start gap-2 text-sm text-gray-400">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                  <span>Participated in global design reviews for protection schemes</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-7xl mx-auto"></div>
+
+  <!-- Education Section -->
+  <section id="education" class="py-20 md:py-32 hidden-initial">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-sm mb-4">
+          <i data-lucide="graduation-cap" class="w-3 h-3"></i>
+          Academic Background
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+          Education & <span class="text-gradient">Certifications</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div class="gradient-card border-glow hover-lift rounded-xl p-6">
+          <div class="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center mb-6">
+            <i data-lucide="graduation-cap" class="w-7 h-7 text-blue-500"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Master of Science</h3>
+          <p class="text-blue-500 font-medium mb-2">Computer Science & Information Technology</p>
+          <div class="flex items-center gap-2 text-gray-400 mb-4">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            <span class="text-sm">Sacred Heart University, Fairfield, CT</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-white/5 text-sm">GPA: 3.53</span>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="gradient-card border-glow hover-lift rounded-xl p-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="award" class="w-6 h-6 text-blue-500"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold mb-1">Professional Engineer (PE) License</h3>
+                <p class="text-sm text-gray-400">Power Systems (In-Progress)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="gradient-card border-glow hover-lift rounded-xl p-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="check-circle-2" class="w-6 h-6 text-blue-500"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold mb-1">Microsoft Certified</h3>
+                <p class="text-sm text-gray-400">Azure Fundamentals</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 max-w-4xl mx-auto">
+        <div class="gradient-card border-glow rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center">
+              <i data-lucide="heart" class="w-5 h-5 text-blue-500"></i>
+            </div>
+            <h3 class="text-lg font-semibold">Volunteer Experience</h3>
+          </div>
+          <div class="space-y-3 text-gray-400">
+            <p class="flex items-start gap-2">
+              <i data-lucide="chevron-right" class="w-4 h-4 text-blue-500 mt-1 flex-shrink-0"></i>
+              <span>Provided IT onboarding support for new students at Sacred Heart University, including email setup, login troubleshooting, and access guidance.</span>
+            </p>
+            <p class="flex items-start gap-2">
+              <i data-lucide="chevron-right" class="w-4 h-4 text-blue-500 mt-1 flex-shrink-0"></i>
+              <span>Collaborated with student teams during Sacred Heart University's cancer awareness initiative, coordinating fundraising activities and engaging with attendees.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-7xl mx-auto"></div>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 md:py-32 hidden-initial">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-sm mb-4">
+          <i data-lucide="mail" class="w-3 h-3"></i>
+          Get in Touch
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+          Let's <span class="text-gradient">Connect</span>
+        </h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">
+          Open to opportunities in power systems engineering, renewable integration, and grid modernization projects
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        <div class="gradient-card border-glow hover-lift rounded-xl p-6 text-center">
+          <div class="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="mail" class="w-7 h-7 text-blue-500"></i>
+          </div>
+          <h3 class="font-semibold mb-2">Email</h3>
+          <a href="mailto:dontojub@gmail.com" class="text-gray-400 hover:text-blue-500 transition-colors">
+            dontojub@gmail.com
+          </a>
+        </div>
+
+        <div class="gradient-card border-glow hover-lift rounded-xl p-6 text-center">
+          <div class="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="phone" class="w-7 h-7 text-blue-500"></i>
+          </div>
+          <h3 class="font-semibold mb-2">Phone</h3>
+          <a href="tel:+19453447156" class="text-gray-400 hover:text-blue-500 transition-colors">
+            +1 (945) 344-7156
+          </a>
+        </div>
+
+        <div class="gradient-card border-glow hover-lift rounded-xl p-6 text-center">
+          <div class="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="map-pin" class="w-7 h-7 text-blue-500"></i>
+          </div>
+          <h3 class="font-semibold mb-2">Location</h3>
+          <p class="text-gray-400">Aubrey, Texas</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-12">
+        <p class="text-gray-400 mb-6">
+          Looking for a power systems engineer for your next project?
+        </p>
+        <a href="mailto:dontojub@gmail.com" class="inline-flex items-center gap-2 px-6 py-3 bg-blue-500 text-white rounded-lg font-medium animate-pulse-glow hover:bg-blue-600 transition-colors">
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+          Send Message
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="zap" class="w-5 h-5 text-blue-500"></i>
+          <span class="font-semibold">Dontoju Bharath Kumar</span>
+        </div>
+        <p class="text-sm text-gray-400">
+          Power Systems Engineer | Transmission Planning | Renewable Integration
+        </p>
+        <p class="text-sm text-gray-400">
+          © 2025 All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Mobile menu toggle
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('active');
+    }
+    
+    // Smooth scroll to section
+    function scrollToSection(id) {
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('mobileMenu').classList.remove('active');
+      }
+    }
+    
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+      threshold: 0.2,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.classList.remove('hidden-initial');
+          
+          // Add animation classes based on section
+          if (entry.target.id === 'about') {
+            entry.target.querySelector(':first-child > :first-child').classList.add('animate-slide-in-left');
+            entry.target.querySelector(':first-child > :last-child').classList.add('animate-slide-in-right');
+          } else if (entry.target.id === 'education') {
+            const children = entry.target.querySelectorAll('.gradient-card, .space-y-4');
+            children[0]?.classList.add('animate-slide-in-left');
+            children[1]?.classList.add('animate-slide-in-right');
+          } else {
+            entry.target.classList.add('animate-fade-in-up');
+          }
+        }
+      });
+    }, observerOptions);
+    
+    // Observe all sections
+    document.querySelectorAll('section').forEach(section => {
+      observer.observe(section);
+    });
+    
+    // Update active nav on scroll
+    const sections = ['hero', 'about', 'skills', 'experience', 'education', 'contact'];
+    const navBtns = document.querySelectorAll('.nav-btn');
+    
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= 100) {
+            current = section;
+          }
+        }
+      });
+      
+      navBtns.forEach(btn => {
+        btn.classList.remove('text-blue-500', 'bg-blue-500/10');
+        btn.classList.add('text-gray-400');
+        if (btn.getAttribute('onclick').includes(current) && current !== 'hero') {
+          btn.classList.remove('text-gray-400');
+          btn.classList.add('text-blue-500', 'bg-blue-500/10');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
